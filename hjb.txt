@@ -1,1 +1,43 @@
-kjhkhvuktxhgvkj,
+req_attencance = 75
+
+def Attendance():
+
+ try:
+
+    attended = int(input("Enter the number of classes attended : "))
+
+    total  = int(input("Enter the total number of classes till now :"))
+
+    if total== 0:
+
+        print("total class cannot be zero")
+
+        return
+    
+    if attended<=0 or total<=0:
+      
+      print("Values cannot be less than 0! Enter valid numbers")
+
+      return
+    
+    required_classes = ((0.75 * total) - attended) / 0.25
+
+    attendance_percen = (attended/total)*100
+
+    if attendance_percen >= req_attencance:
+
+     print(f"Your attendance percenatge is {attendance_percen} and you are eligible to write the exam")
+
+    else:
+
+     print(f"Sorry your attendance is {attendance_percen} is not eligible to write the exam")
+
+     print(f"you have to attend {int(required_classes) + 1} to get 75%")
+
+ except ValueError:
+
+    print("Please enter valid format not any text!")
+
+    return 
+
+Attendance()
